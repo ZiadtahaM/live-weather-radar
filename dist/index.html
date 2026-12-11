@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skyline — live weather</title>
+<meta name="description" content="A weather dashboard that reads live forecast data from Open-Meteo: current conditions, a 24-hour temperature curve and a seven-day outlook." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Skyline</h1>
+        <p>Live weather, read straight from Open-Meteo</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search a city" autocomplete="off" aria-label="Search a city" />
+        <div class="results" id="results" hidden></div>
+      </div>
+      <button id="locate" class="icon-btn" type="button" title="Use my location" aria-label="Use my location">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      </button>
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="c" class="on">°C</button>
+        <button type="button" data-unit="f">°F</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="current card" id="current">
+      <div class="skeleton tall"></div>
+    </section>
+
+    <section class="side">
+      <div class="card metrics" id="metrics"></div>
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Next 24 hours</h2>
+          <span class="muted" id="chart-note">temperature and chance of rain</span>
+        </div>
+        <div id="chart"></div>
+      </div>
+    </section>
+
+    <section class="card week">
+      <div class="card-head">
+        <h2>Seven days</h2>
+        <span class="muted">highs and lows in the same scale</span>
+      </div>
+      <div id="week"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Place search by Open-Meteo geocoding.</span>
+    <span id="updated"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
