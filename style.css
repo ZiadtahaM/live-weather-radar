@@ -195,8 +195,8 @@ main {
   grid-row: span 2;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 18px;
-  min-height: 340px;
 }
 .place {
   display: flex;
@@ -223,6 +223,31 @@ main {
 .now .temp sup { font-size: 0.42em; vertical-align: super; letter-spacing: 0; }
 .now .cond { margin-top: 6px; font-size: 14px; color: var(--text); }
 .now .feels { margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+
+.range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.range-bar {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(127,178,255,.5), rgba(255,196,107,.6));
+}
+.range-bar i {
+  position: absolute;
+  top: 50%;
+  width: 11px; height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(255,255,255,.6);
+}
 
 .spark {
   display: flex;

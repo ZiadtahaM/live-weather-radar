@@ -113,12 +113,18 @@ function render() {
       </div>
     </div>
 
+    <div class="range">
+      <span>${temp(lo)}°</span>
+      <div class="range-bar"><i style="left:${Math.min(100, Math.max(0, ((cur.temperature_2m - lo) / Math.max(hi - lo, 1)) * 100))}%"></i></div>
+      <span>${temp(hi)}°</span>
+    </div>
+
     <div class="spark">
       <span>Sunrise <b>${sun}</b></span>
       <span class="dot"></span>
       <span>Sunset <b>${sunset}</b></span>
       <span class="dot"></span>
-      <span>${isNight ? 'Night' : 'Daylight'} in ${state.place.timezone || 'local time'}</span>
+      <span>${isNight ? 'Night' : 'Daylight'} · ${state.place.timezone || 'local time'}</span>
     </div>`;
 
   $('#metrics').innerHTML = [
